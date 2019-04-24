@@ -1,7 +1,7 @@
 # Database Schema
 
 ## `users`
-| **column name**       | data type | details                   |
+| **column name**       | **data type** | **details**                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
@@ -16,7 +16,7 @@
 * index on `session_token, unique: true`
 
 ## `artists`
-| column name  | data type | details               |
+| **column name**  | **data type** | **details**               |
 |--------------|-----------|-----------------------|
 | `id`         | integer   | not null, primary key |
 | `name`       | string    | not null, indexed     |
@@ -26,7 +26,7 @@
 * index on `name`
 
 ## `albums`
-| column name  | data type | details                        |
+| **column name**  | **data type** | **details**                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `artist_id`  | integer   | not null, indexed, foreign key |
@@ -40,7 +40,7 @@
 * index on `artist_id`
 
 ## `songs`
-| column name  | data type | details                        |
+| **column name**  | **data type** | **details**                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `album_id`   | integer   | not null, indexed, foreign key |
@@ -52,7 +52,7 @@
 * index on `album_id`
 
 ## `playlists`
-| column name  | data type | details                        |
+| **column name**  | **data type** | **details**                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `curator_id` | integer   | not null, indexed, foreign key |
@@ -64,7 +64,7 @@
 * index on `curator_id`
 
 ## `playlist_songs`
-| column name   | data type | details                        |
+| **column name**   | **data type** | **details**                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
 | `song_id`     | integer   | not null, indexed, foreign key |
@@ -79,7 +79,7 @@
 * joins table for songs and playlists
 
 ## `playlist_followers`
-| column name   | data type | details                        |
+| **column name**   | **data type** | **details**                        |
 |---------------|-----------|--------------------------------|
 | `id`          | integer   | not null, primary key          |
 | `follower_id` | integer   | not null, indexed, foreign key |
@@ -94,7 +94,7 @@
 * joins table for users and playlists
 
 ## `friends`
-| column name  | data type | details                        |
+| **column name**  | **data type** | **details**                        |
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `user_id`    | integer   | not null, indexed, foreign key |
