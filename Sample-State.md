@@ -152,7 +152,7 @@
         playlist: ["Playlist name cannot be blank", "Song was already added"]
     },
     session: { 
-        currentUserId: 3,
+        currentUserId: 15,
         currentUserName: "curry30"
     }
 }
