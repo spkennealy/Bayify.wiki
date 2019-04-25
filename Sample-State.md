@@ -118,7 +118,7 @@
             63: {
                 id: 63,
                 album_id: 41,
-                title: "Stupid Doo Doo Dump (ft. Mac Mall & Miami) 
+                title: "Stupid Doo Doo Dump (ft. Mac Mall & Miami)"
             }
         },
         // ----- PLAYLISTS HERE -----
@@ -151,5 +151,8 @@
         login: ["Incorrect username/password combination"],
         playlist: ["Playlist name cannot be blank", "Song was already added"]
     },
-    session: { currentUserId: 3 }
+    session: { 
+        currentUserId: 3,
+        currentUserName: "curry30"
+    }
 }
