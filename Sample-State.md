@@ -1,3 +1,4 @@
+```js
 {
     entities: {
         // ----- USERS HERE -----
