@@ -65,3 +65,8 @@ The following routes, defined in App, will render components between NavBar and 
   * `ArtistShow`
 * `/podcast/:id`
   * `PodcastShow`
+* `/view/:genre`
+  * `GenrePlaylistIndex`
+  * `GenrePlaylistIndexItem`
+  * `GenreArtistIndex`
+  * `GenreArtistIndexItem`
