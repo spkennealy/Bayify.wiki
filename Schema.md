@@ -88,6 +88,29 @@
 
 // Possible additions: playlist photos upload-able by user
 
+----------------// edit below //----------------
+
+## `podcast_episodes`
+| **column name**  | **data type** | **details**                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `artist_id`  | integer   | not null, indexed, foreign key |
+| `album_id`   | integer   | not null, indexed, foreign key |
+| `title`      | string    | not null                       |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+
+* `album_id` references `albums` (albums will store a reference to each podcast episode from a certain podcast show)
+* `artist_id` references `artists` (the creator of the podcast show)
+* index on `artist_id` and `album_id`
+* `belongs_to:` `artist`
+* `belongs_to:` `album` (aka podcast)
+* `has_many:` `playlist_tracks`, `playlist_follows`
+* `has_many:` `tracks, through playlist_tracks`
+* `has_many:` `followers, through playlist_follows`
+
+----------------// ////////////// //----------------
+
 ## `playlist_tracks`
 | **column name**   | **data type** | **details**                        |
 |---------------|-----------|--------------------------------|
