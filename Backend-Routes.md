@@ -28,3 +28,5 @@
 ### `podcasts`
 * `GET /api/podcasts` - returns podcast index
 * `GET /api/podcasts/:id` - returns selected podcast
+
+Note: Tracks does not have a `GET` route because, the tracks will be requested along with `users`, `artists`, `albums`, or `playlists`.
