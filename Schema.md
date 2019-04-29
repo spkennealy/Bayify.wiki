@@ -18,6 +18,7 @@
 * `has_many:` `followed_playlists, through playlist_follows`
 * `has_many:` `followed_artists, through artist_follows`
 * `has_many:` `followed_podcasts`
+* `belongs_to:` `friend`
 * `has_one_attached:` `profile_photo`
 
 ## `artists`
