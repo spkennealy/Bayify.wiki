@@ -1,4 +1,6 @@
-Bayify MVPs
+### This is a San Francisco bay area themed clone of Spotify. This site showcases the best musical talent to come from the bay area.
+
+## Bayify MVPs
 
 1. Hosting on Heroku (04/30/2019)
 2. New account creation, login, and guest/demo login (05/02/2019, 2 days)
