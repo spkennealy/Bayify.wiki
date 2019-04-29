@@ -1,5 +1,5 @@
 # Welcome to the Bayify wiki!
-### This is a bay area themed clone of Spotify.
+### This is a San Francisco bay area themed clone of Spotify. This site showcases the best musical talent to come from the bay area.
 
 ## Bayify Design Documents
 
