@@ -1,5 +1,7 @@
 # Welcome to the Bayify wiki!
 
+[Live Demo](http://bayify.herokuapp.com/#/)
+
 ## Bayify Design Documents
 
 * [MVP List](https://github.com/spkennealy/Bayify/wiki/MVP-List)
