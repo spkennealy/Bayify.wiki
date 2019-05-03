@@ -14,7 +14,7 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-* `has_many:` `curated_playlists`, `playlist_follows`, `artist_follows`, `friends`, `saved_tracks`
+* `has_many:` `curated_playlists`, `playlist_follows`, `artist_follows`, `friends`, `saved_tracks`, `saved_albums`
 * `has_many:` `followed_playlists, through playlist_follows`
 * `has_many:` `followed_artists, through artist_follows`
 * `has_many:` `followed_podcasts`
