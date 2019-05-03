@@ -14,7 +14,7 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-* `has_many:` `curated_playlists`, `playlist_follows`, `artist_follows`, `friends`
+* `has_many:` `curated_playlists`, `playlist_follows`, `artist_follows`, `friends`, `saved_tracks`
 * `has_many:` `followed_playlists, through playlist_follows`
 * `has_many:` `followed_artists, through artist_follows`
 * `has_many:` `followed_podcasts`
@@ -66,6 +66,7 @@
 * `belongs_to:` `album`
 * `has_many:` `playlists_tracks`
 * `has_many:` `playlists, through playlist_tracks`
+* `has_many:` `followers`
 * `has_one_attached:` `track`
 
 ## `playlists`
@@ -159,8 +160,8 @@
 
 * `follower_id` references `users`
 * `playlist_id` references `playlists`
-* index on `follower_id`
-* index on `playist_id`
+* index on `[follower_id, playlist_id]`, `unique: true`
+* index on `playlist_id`
 * joins table for users and playlists
 * `belongs_to:` `follower`
 * `belongs_to:` `playlist`
@@ -181,6 +182,23 @@
 * joins table for users and playlists
 * `belongs_to:` `follower`
 * `belongs_to:` `artist`
+
+## `track_followers`
+| **column name**   | **data type** | **details**            |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `follower_id` | integer   | not null, indexed, foreign key |
+| `track_id`    | integer   | not null, indexed, foreign key |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+* `follower_id` references `users`
+* `track_id` references `tracks`
+* index on `[follower_id, track_id]`, `unique: true`
+* index on `track_id`
+* joins table for users and tracks
+* `belongs_to:` `follower`
+* `belongs_to:` `track`
 
 ## `friends`
 | **column name**  | **data type** | **details**            |
