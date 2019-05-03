@@ -14,9 +14,11 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-* `has_many:` `curated_playlists`, `playlist_follows`, `artist_follows`, `friends`, `saved_tracks`, `saved_albums`
+* `has_many:` `curated_playlists`, `playlist_follows`, `artist_follows`, `album_follows`, `track_follows`, `friends`
 * `has_many:` `followed_playlists, through playlist_follows`
 * `has_many:` `followed_artists, through artist_follows`
+* `has_many:` `followed_albums, through album_follows`
+* `has_many:` `followed_tracks, through track_follows`
 * `has_many:` `followed_podcasts`
 * `belongs_to:` `friend`
 * `has_one_attached:` `profile_photo`
@@ -48,7 +50,9 @@
 * `artist_id` references `artists`
 * index on `artist_id`
 * `has_many:` `tracks`
-* `belongs_to:` `artist` // might be a many to many relationship (featured artists)
+* `belongs_to:` `artist`
+* `has_many:` `album_follows`
+* `has_many:` `followers, through album_follows`
 * `has_one_attached:` `album_photo`
 
 ## `tracks`
@@ -66,7 +70,8 @@
 * `belongs_to:` `album`
 * `has_many:` `playlists_tracks`
 * `has_many:` `playlists, through playlist_tracks`
-* `has_many:` `followers`
+* `has_many:` `track_follows`
+* `has_many:` `followers, through track_follows`
 * `has_one_attached:` `track`
 
 ## `playlists`
@@ -182,6 +187,24 @@
 * joins table for users and playlists
 * `belongs_to:` `follower`
 * `belongs_to:` `artist`
+
+## `album_followers`
+| **column name**   | **data type** | **details**            |
+|---------------|-----------|--------------------------------|
+| `id`          | integer   | not null, primary key          |
+| `follower_id` | integer   | not null, indexed, foreign key |
+| `album_id`    | integer   | not null, indexed, foreign key |
+| `created_at`  | datetime  | not null                       |
+| `updated_at`  | datetime  | not null                       |
+
+* `follower_id` references `users`
+* `album_id` references `albums`
+* index on `follower_id`
+* index on `[album_id, :follower_id], unique: true`
+* joins table for users and albums
+* `belongs_to:` `follower`
+* `belongs_to:` `album`
+
 
 ## `track_followers`
 | **column name**   | **data type** | **details**            |
